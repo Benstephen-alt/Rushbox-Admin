@@ -1254,7 +1254,12 @@
   border: 1px solid var(--border);
   background: var(--surface-2);
 }
+.portal .vx-map-canvas {
+  position: absolute;
+  inset: 0;
+}
 .portal .vx-map-note {
+  pointer-events: none;
   position: absolute;
   inset: 0;
   display: flex;

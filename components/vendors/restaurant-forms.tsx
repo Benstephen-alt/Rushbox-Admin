@@ -153,7 +153,9 @@ export function LocationPicker({
           )}
         </div>
       </div>
-      <div className="vx-map" ref={container} aria-label="Restaurant location map">
+      <div className="vx-map">
+        {/* Google Maps owns this element's children, so React must not render into it. */}
+        <div className="vx-map-canvas" ref={container} aria-label="Restaurant location map" />
         {status === "loading" && (
           <span className="vx-map-note">
             <Loader2 size={18} className="vx-spin" /> Loading map…

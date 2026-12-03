@@ -1,0 +1,12 @@
+export const displayTimezone: string;
+export const fieldLabels: Record<string, string>;
+export function sensitiveKey(key: string): boolean;
+export function financeKey(key: string): boolean;
+export function technicalKey(key: string): boolean;
+export function labelFor(key: string): string;
+export function humanStatus(value: any): string;
+export function dateText(value: any, dateOnly?: boolean): string;
+export function moneyText(value: any, minor?: boolean): string;
+export function phoneText(value: any): string;
+export function scalarText(key: string, value: any): string;
+export function structured(value: any): { value: any; malformed: boolean };

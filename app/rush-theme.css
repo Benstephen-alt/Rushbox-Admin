@@ -1,0 +1,686 @@
+/*
+ * RushBox admin theme, matching the mobile app redesign.
+ * Light mode follows the customer app (cream page, navy hero cards, orange
+ * accents); dark mode and the sign-in pages follow the cinematic auth and
+ * partner screens (near-black page, glass panels with an orange glow,
+ * gradient pill buttons). Loaded last so it refines the existing styles
+ * without changing any markup or behaviour.
+ */
+.portal {
+  --rush-orange: #ff6b00;
+  --rush-bright: #ff9500;
+  --rush-deep: #e84400;
+  --rush-navy: #111c2e;
+  --rush-navy-2: #1b2a44;
+  --rush-button: linear-gradient(90deg, #e06800, #c94600);
+  --rush-button-hover: linear-gradient(90deg, #cc5e00, #b03d00);
+  --rush-ribbon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 150' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23E84400' stop-opacity='.3'/%3E%3Cstop offset='.55' stop-color='%23FF6B00'/%3E%3Cstop offset='1' stop-color='%23FF9500'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M60 150C180 120 300 82 400 45L400 79C312 93 208 135 128 150Z' fill='url(%23g)' opacity='.95'/%3E%3Cpath d='M60 150C180 93 300 55 400 18L400 38C312 66 208 108 128 150Z' fill='url(%23g)' opacity='.55'/%3E%3C/svg%3E");
+  --surface: #ffffff;
+  --surface-2: #fff6ef;
+  --background: #fff9f4;
+  --text: #111c2e;
+  --muted: #5d6472;
+  --border: #f0e2d6;
+  --input: #ffffff;
+  --input-border: #e6d6c8;
+  --accent: #b04500; /* AA on white and on --accent-soft */
+  --accent-soft: #ffeedf;
+  --glow: 0 10px 30px #ff790014;
+  --shadow: 0 6px 22px #3b1d0510;
+  --radius: 22px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+.portal.dark {
+  --surface: #14171c;
+  --surface-2: #1c2025;
+  --background: #0b0e12;
+  --text: #ffffff;
+  --muted: #b8bcc5;
+  --border: #2a2f37;
+  --input: #1c2025;
+  --input-border: #454b53;
+  --accent: #ff8a3d;
+  --accent-soft: #2b1a0d;
+  --glow: 0 0 26px -6px #ff6b0059;
+  --shadow: 0 14px 34px #00000059;
+}
+.portal {
+  background: var(--background);
+}
+
+/* ---------- Shell: sidebar ---------- */
+.portal .sidebar {
+  background: linear-gradient(180deg, var(--rush-navy) 0%, #0d1524 100%);
+  border-right: 0;
+  color: #fff;
+  box-shadow: 6px 0 30px #111c2e1f;
+  overflow: hidden;
+}
+.portal.dark .sidebar {
+  background: linear-gradient(180deg, #11141a 0%, #0b0e12 100%);
+  border-right: 1px solid #ff6b0040;
+  box-shadow: 4px 0 30px -10px #ff6b0040;
+}
+.portal .sidebar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 120px;
+  background: var(--rush-ribbon) center bottom / 100% 100% no-repeat;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.portal .sidebar > * {
+  position: relative;
+  z-index: 1;
+}
+.portal .sidebar .official-logo {
+  /* Light-on-dark RushBox logo from the brand sheet. */
+  background-position: 45.03% 9.375%;
+  background-size: 817.02% 800%;
+}
+.portal .sidebar .brand-caption {
+  color: #b8bcc5;
+}
+.portal .sidebar .brand-caption strong {
+  color: #fff;
+}
+.portal .sidebar nav {
+  scrollbar-color: #ffffff26 transparent;
+}
+.portal .sidebar nav .nav-group-toggle {
+  color: #8d96a8;
+}
+.portal .sidebar nav button {
+  color: #d5dae3;
+  border-radius: 14px;
+  font-size: 13px;
+}
+.portal .sidebar nav button:hover:not(.active) {
+  background: #ffffff10;
+  color: #fff;
+}
+.portal .sidebar nav button.active {
+  background: var(--rush-button);
+  color: #fff;
+  box-shadow: 0 8px 20px -8px #ff6b00aa;
+  font-weight: 700;
+}
+.portal .sidebar nav button.active svg {
+  color: #fff;
+}
+.portal .sidebar .nav-dot {
+  background: #fff;
+}
+.portal .sidebar-bottom {
+  border-top-color: #ffffff1a;
+}
+.portal .sidebar-bottom button,
+.portal .sidebar-bottom .environment {
+  color: #d5dae3;
+}
+.portal .sidebar-bottom button {
+  border-radius: 14px;
+}
+.portal .sidebar-bottom button:hover {
+  background: #ffffff10;
+  color: #fff;
+}
+
+/* ---------- Shell: top bar ---------- */
+.portal .topbar {
+  background: color-mix(in srgb, var(--background) 86%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.portal .topbar-left strong {
+  color: var(--text);
+}
+.portal .icon-button,
+.portal .theme-select select,
+.portal .profile {
+  border-radius: 999px;
+}
+.portal .icon-button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.portal .notification-button i {
+  background: var(--rush-orange);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+.portal .profile > span,
+.portal .rbac-avatar,
+.portal .detail-avatar {
+  background: var(--rush-button);
+  color: #fff;
+}
+.portal .global-search input,
+.portal .search input {
+  border-radius: 999px;
+}
+
+/* ---------- Page heading ---------- */
+.portal .content {
+  position: relative;
+}
+.portal .page-heading {
+  position: relative;
+  padding: 26px 28px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 92% 10%, #ff950033, transparent 42%),
+    linear-gradient(120deg, var(--rush-navy) 0%, var(--rush-navy-2) 100%);
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 16px 36px -18px #111c2e99;
+}
+.portal.dark .page-heading {
+  background:
+    linear-gradient(90deg, #0b0e12f2 0%, #0b0e12b3 55%, #0b0e1259 100%),
+    url("/rush-login-hero.jpg") right 30% / cover no-repeat;
+  border: 1px solid #ff6b0073;
+  box-shadow: var(--glow);
+}
+.portal .page-heading::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  bottom: -6px;
+  width: 340px;
+  height: 90px;
+  background: var(--rush-ribbon) center / 100% 100% no-repeat;
+  opacity: 0.75;
+  pointer-events: none;
+}
+.portal .page-heading > * {
+  position: relative;
+  z-index: 1;
+}
+.portal .page-heading .eyebrow {
+  color: #ffb27c;
+}
+.portal .page-heading h1 {
+  color: #fff;
+  margin-top: 6px;
+}
+.portal .page-heading h1::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  border-radius: 4px;
+  margin-top: 12px;
+  background: var(--rush-orange);
+}
+.portal .page-heading p {
+  color: #d5d8de;
+}
+.portal .live-indicator {
+  background: #ffffff14;
+  color: #fff;
+  border: 1px solid #ffffff2b;
+  border-radius: 999px;
+  padding: 7px 14px;
+}
+
+/* ---------- Eyebrow ---------- */
+.portal .eyebrow {
+  color: var(--accent);
+  letter-spacing: 1.6px;
+  font-weight: 800;
+}
+
+/* ---------- Metrics ---------- */
+.portal .metric {
+  border-radius: var(--radius);
+  border-color: var(--border);
+  box-shadow: var(--glow);
+  position: relative;
+  overflow: hidden;
+}
+.portal.dark .metric {
+  border-color: #ff6b0047;
+  background: linear-gradient(180deg, #171b21, #111418);
+}
+.portal .metrics > .metric:first-child {
+  background:
+    radial-gradient(circle at 100% 0%, #ff950038, transparent 45%),
+    linear-gradient(135deg, var(--rush-navy), var(--rush-navy-2));
+  border-color: transparent;
+  color: #fff;
+}
+.portal .metrics > .metric:first-child > div,
+.portal .metrics > .metric:first-child > span,
+.portal .metrics > .metric:first-child small {
+  color: #d5d8de;
+}
+.portal.dark .metrics > .metric:first-child {
+  background:
+    radial-gradient(circle at 100% 0%, #ff6b0047, transparent 50%),
+    linear-gradient(135deg, #1d1510, #121417);
+  border-color: #ff6b0099;
+}
+.portal .metric-icon {
+  background: var(--accent-soft);
+  color: var(--rush-orange);
+  border-radius: 14px;
+}
+.portal .metrics > .metric:first-child .metric-icon {
+  background: #ffffff1a;
+  color: #ffb27c;
+}
+
+/* ---------- Panels ---------- */
+.portal .panel,
+.portal .table-wrap {
+  border-radius: var(--radius);
+  border-color: var(--border);
+  box-shadow: var(--glow);
+}
+.portal.dark .panel,
+.portal.dark .table-wrap {
+  background: linear-gradient(180deg, #15181d, #111418);
+  border-color: #ff6b0047;
+}
+.portal .panel > header {
+  border-bottom: 1px solid var(--border);
+}
+.portal .panel > header h2,
+.portal .panel > h2 {
+  font-weight: 750;
+}
+
+/* ---------- Tables ---------- */
+.portal th {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 750;
+}
+.portal.dark th {
+  background: #1a1e24;
+}
+.portal tbody tr {
+  transition: background 0.15s;
+}
+.portal tbody tr:hover td {
+  background: var(--accent-soft);
+}
+.portal .record-cell strong,
+.portal .money-cell {
+  color: var(--text);
+}
+.portal .pagination button,
+.portal .section-tabs button,
+.portal .detail-tabs button {
+  border-radius: 999px;
+}
+.portal .section-tabs button[aria-selected="true"],
+.portal .section-tabs button.active,
+.portal .detail-tabs button[aria-selected="true"],
+.portal .detail-tabs button.active {
+  background: var(--rush-button);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* ---------- Buttons ---------- */
+.portal .primary,
+.portal .action-form > button:not(.secondary) {
+  background: var(--rush-button);
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 750;
+  padding: 12px 22px;
+  box-shadow: 0 10px 22px -10px #e06800b3;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.portal .primary:hover:not(:disabled),
+.portal .action-form > button:not(.secondary):hover:not(:disabled) {
+  background: var(--rush-button-hover);
+  box-shadow: 0 12px 26px -10px #e06800d9;
+}
+.portal .primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.portal .secondary {
+  border-radius: 999px;
+  border: 1.4px solid #e0680099;
+  color: var(--accent);
+  background: var(--surface);
+  font-weight: 700;
+  padding: 10px 18px;
+}
+.portal .secondary:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+.portal.dark .secondary {
+  background: transparent;
+}
+
+/* ---------- Inputs ---------- */
+.portal input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.portal select,
+.portal textarea {
+  background: var(--input);
+  border: 1.2px solid var(--input-border);
+  border-radius: 14px;
+  color: var(--text);
+}
+.portal input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+.portal select:focus,
+.portal textarea:focus {
+  border-color: var(--rush-orange);
+  box-shadow: 0 0 0 3px #ff6b0026;
+}
+.portal input::placeholder,
+.portal textarea::placeholder {
+  color: var(--muted);
+}
+.portal input[type="checkbox"],
+.portal input[type="radio"] {
+  accent-color: var(--rush-orange);
+}
+
+/* ---------- Badges ---------- */
+.portal .badge,
+.portal .rbac-badge {
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-weight: 750;
+}
+.portal.dark .badge.green {
+  background: #22c55e24;
+  color: #86efac;
+}
+.portal.dark .badge.amber {
+  background: #ff950024;
+  color: #ffd199;
+}
+.portal.dark .badge.red {
+  background: #ef444424;
+  color: #fca5a5;
+}
+.portal.dark .badge.blue {
+  background: #3b82f624;
+  color: #93c5fd;
+}
+
+/* ---------- Notices ---------- */
+.portal .error {
+  border-radius: 18px;
+}
+.portal .financial-notice,
+.portal .form-note,
+.portal .success-notice {
+  border-radius: 16px;
+}
+.portal .empty {
+  border-radius: var(--radius);
+}
+
+/* ---------- Drawers, dialogs, popovers ---------- */
+.portal .drawer,
+.portal .business-drawer {
+  border-radius: 28px 0 0 28px;
+  box-shadow: -20px 0 50px #11182733;
+}
+.portal.dark .drawer,
+.portal.dark .business-drawer {
+  border-left: 1px solid #ff6b0066;
+  box-shadow: -10px 0 40px -10px #ff6b0040;
+}
+.portal .business-drawer .detail-header,
+.portal .drawer header {
+  border-radius: 28px 0 0 0;
+}
+.portal .confirm-dialog,
+.portal .rbac-dialog,
+.portal .notification-popover {
+  border-radius: 24px;
+  box-shadow: var(--shadow), var(--glow);
+}
+.portal.dark .confirm-dialog,
+.portal.dark .rbac-dialog,
+.portal.dark .notification-popover {
+  border: 1px solid #ff6b0066;
+}
+.portal .incoming-support-call {
+  border-radius: 20px;
+}
+.portal .skeleton {
+  border-radius: var(--radius);
+}
+
+/* ---------- Sign-in and activation (cinematic, like the app) ---------- */
+.portal .login-shell {
+  position: relative;
+  background: #0b0e12;
+  color: #fff;
+  overflow: hidden;
+}
+.portal .login-shell::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 190px;
+  background: var(--rush-ribbon) right bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.portal .login-brand {
+  position: relative;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, #0b0e1299 0%, #0b0e1233 35%, #0b0e12cc 72%, #0b0e12 100%),
+    url("/rush-login-hero.jpg") center 30% / cover no-repeat;
+  color: #fff;
+}
+.portal .login-brand .official-logo {
+  background-position: 45.03% 9.375%;
+  background-size: 817.02% 800%;
+}
+.portal .login-brand .brand-caption,
+.portal .login-brand .brand-caption strong {
+  color: #fff;
+}
+.portal .login-brand .eyebrow {
+  color: #ffb27c;
+}
+.portal .login-brand h1 {
+  color: #fff;
+  text-shadow: 0 4px 18px #000a;
+}
+.portal .login-brand h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 5px;
+  border-radius: 4px;
+  margin-top: 18px;
+  background: var(--rush-orange);
+}
+.portal .login-brand p {
+  color: #e2e5ea;
+}
+.portal .login-services {
+  color: #fff;
+}
+.portal .login-services svg {
+  color: var(--rush-orange);
+}
+.portal .login-form {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(180deg, #14171cf7, #0f1216);
+  border: 1.2px solid #ff6b00bf;
+  border-radius: 34px;
+  box-shadow: 0 0 30px -6px #ff6b0059;
+  color: #fff;
+  margin: auto 48px;
+  max-width: 460px;
+}
+.portal .login-form h2 {
+  color: #fff;
+}
+.portal .login-form > p,
+.portal .login-note {
+  color: #b8bcc5;
+}
+.portal .login-form .eyebrow {
+  color: #ff8a3d;
+}
+.portal .login-form label {
+  color: #fff;
+}
+.portal .login-form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  background: #1c2025;
+  border-color: #454b53;
+  color: #fff;
+  min-height: 52px;
+  border-radius: 18px;
+}
+.portal .login-form .security-icon {
+  background: #ff6b001f;
+  border: 1.4px solid var(--rush-orange);
+  color: var(--rush-orange);
+  border-radius: 16px;
+}
+.portal .login-form button[type="submit"],
+.portal .login-form .primary {
+  min-height: 56px;
+  font-size: 16px;
+  width: 100%;
+  justify-content: center;
+}
+.portal .login-form details summary,
+.portal .login-form a {
+  color: #ff8a3d;
+}
+.portal .login-form code {
+  color: #fff;
+  background: #1c2025;
+  border-radius: 8px;
+}
+@media (max-width: 900px) {
+  .portal .login-form {
+    margin: 24px 16px 140px;
+    width: auto;
+    max-width: none;
+    padding: 28px 22px;
+  }
+  .portal .page-heading {
+    padding: 22px 20px;
+  }
+  .portal .page-heading::after {
+    width: 200px;
+    height: 60px;
+  }
+  .portal .drawer,
+  .portal .business-drawer {
+    border-radius: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal .primary,
+  .portal tbody tr {
+    transition: none;
+  }
+}
+
+/* ---------- Small pieces ---------- */
+.portal .alert-item > span {
+  background: var(--accent-soft);
+  color: var(--rush-orange);
+  border-radius: 12px;
+}
+.portal.dark .skeleton {
+  background: #1a1e24;
+}
+.portal .sidebar .official-logo,
+.portal .login-brand .official-logo {
+  border-radius: 12px;
+}
+.portal .support-thread article.own-message,
+.portal .incoming-support-call,
+.portal .financial-notice,
+.portal .rbac-badge {
+  background: var(--accent-soft);
+}
+.portal .rbac-badge {
+  color: var(--accent);
+}
+.portal .rbac-dialog {
+  background: var(--surface);
+  color: var(--text);
+}
+.portal.dark .support-thread article.own-message,
+.portal.dark .financial-notice {
+  border: 1px solid #ff6b0040;
+}
+
+/* ---------- Upload fields and form sections ---------- */
+.portal input[type="file"] {
+  border: 1.4px dashed #ff6b0099 !important;
+  background: var(--accent-soft) !important;
+  border-radius: 18px !important;
+  padding: 12px !important;
+  cursor: pointer;
+}
+.portal input[type="file"]::file-selector-button,
+.portal .restaurant-manager input[type="file"]::file-selector-button {
+  background: var(--rush-button);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  margin-right: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.portal fieldset {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+.portal.dark fieldset {
+  border-color: #ff6b0038;
+}
+.portal fieldset legend {
+  color: var(--accent);
+  font-weight: 750;
+  padding: 0 8px;
+}
+.portal details > summary {
+  font-weight: 700;
+}
+
+/* ---------- Inline table actions (roles, accounts) ---------- */
+.portal .admin-management td > button,
+.portal .rbac-actions > button {
+  color: var(--accent);
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin: 2px 4px 2px 0;
+}
+.portal .admin-management td > button:hover:not(:disabled),
+.portal .rbac-actions > button:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+.portal .rbac-actions > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 750;
+  border: 1.4px solid #e0680099;
+  border-radius: 999px;
+  padding: 5px 14px;
+}
+.portal .admin-management td:last-child {
+  white-space: normal;
+  min-width: 190px;
+}

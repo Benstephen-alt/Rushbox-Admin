@@ -35,8 +35,13 @@ import {
   Activity,
   ArrowDownLeft,
   ArrowUpRight,
+  BadgeCheck,
+  Ban,
   Bell,
   Building2,
+  ClipboardList,
+  PlusCircle,
+  Store,
   Car,
   ChevronLeft,
   ChevronRight,
@@ -74,6 +79,11 @@ import AccountHistory from "../components/account-history";
 import { readAdminResponse } from "../lib/api-response.mjs";
 import { dateText, humanStatus, labelFor } from "../lib/detail-formatters.mjs";
 import MenuImportReview from "../components/menu-import-review";
+import VendorWorkspace, {
+  currentVendorPath,
+  isVendorModule,
+  vendorModuleFor,
+} from "../components/vendors/vendor-workspace";
 import FinanceRevenue from "../components/finance-revenue";
 import {
   Brand,
@@ -102,6 +112,8 @@ type Session = {
   expiresAt: number;
 };
 const client = new QueryClient();
+// Vendor sub-pages share the backend's single "vendors" module grant.
+const accessId = (id: string) => (isVendorModule(id) ? "vendors" : id);
 const modules = [
   { id: "finance-v2", label: "Finance & Revenue", icon: Wallet, permission: "finance" },
   { id: "termii", label: "SMS verification", icon: ShieldCheck, permission: "settings" },
@@ -135,7 +147,33 @@ const modules = [
     permission: "partners",
   },
   { id: "fleet", label: "Company fleet", icon: Building2, permission: "fleet" },
-  { id: "vendors", label: "Vendors", icon: UtensilsCrossed, permission: "vendors" },
+  { id: "vendors", label: "Overview", icon: UtensilsCrossed, permission: "vendors" },
+  { id: "vendors-restaurants", label: "All Restaurants", icon: Store, permission: "vendors" },
+  {
+    id: "vendors-onboard",
+    label: "Onboard Restaurant",
+    icon: PlusCircle,
+    permission: "vendors",
+  },
+  { id: "vendors-setup", label: "Setup & Review", icon: ClipboardList, permission: "vendors" },
+  {
+    id: "vendors-approvals",
+    label: "Pending Approvals",
+    icon: ClipboardCheck,
+    permission: "vendors",
+  },
+  {
+    id: "vendors-published",
+    label: "Published Restaurants",
+    icon: BadgeCheck,
+    permission: "vendors",
+  },
+  {
+    id: "vendors-suspended",
+    label: "Suspended Restaurants",
+    icon: Ban,
+    permission: "vendors",
+  },
   { id: "wallets", label: "Customer wallets", icon: Wallet, permission: "finance" },
   {
     id: "payments",
@@ -969,7 +1007,27 @@ function Portal() {
     retry: false,
     refetchInterval: 60000,
   });
-  const [module, setModule] = useState("overview");
+  const [module, setModule] = useState(
+    () => vendorModuleFor(currentVendorPath()) || "overview",
+  );
+  useEffect(() => {
+    // Vendor pages keep their own address; leaving the section clears it.
+    if (!isVendorModule(module) && currentVendorPath())
+      window.history.replaceState(null, "", window.location.pathname);
+  }, [module]);
+  useEffect(() => {
+    // Opening a vendor link (or using back/forward) enters the Vendors section.
+    const follow = () => {
+      const owner = vendorModuleFor(currentVendorPath());
+      if (owner) setModule((current) => (isVendorModule(current) ? current : owner));
+    };
+    window.addEventListener("hashchange", follow);
+    window.addEventListener("popstate", follow);
+    return () => {
+      window.removeEventListener("hashchange", follow);
+      window.removeEventListener("popstate", follow);
+    };
+  }, []);
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [period, setPeriod] = useState("day");
@@ -985,7 +1043,7 @@ function Portal() {
   const [selected, setSelected] = useState<RecordData | null>(null);
   const session = sessionQuery.data;
   useEffect(() => {
-    if (session?.access && !session.access.modules.includes(module)) {
+    if (session?.access && !session.access.modules.includes(accessId(module))) {
       setModule(
         modules.find((item) => session.access?.modules.includes(item.id))?.id ||
           "no-access",
@@ -1037,6 +1095,7 @@ function Portal() {
     enabled:
       Boolean(session) &&
       module !== "analytics" &&
+      !isVendorModule(module) &&
       (!session?.access || session.access.modules.includes(module)),
     refetchInterval: module === "map" ? 5000 : 30000,
     retry: false,
@@ -1102,7 +1161,8 @@ function Portal() {
           <Brand />
           <WorkspaceNavigation
             modules={modules.filter(
-              (item) => !session.access || session.access.modules.includes(item.id),
+              (item) =>
+                !session.access || session.access.modules.includes(accessId(item.id)),
             )}
             permissions={session.permissions}
             current={module}
@@ -1254,7 +1314,23 @@ function Portal() {
                 </button>
               </section>
             )}
-            <div className="page-heading">
+            {isVendorModule(module) && (
+              <>
+                <VendorWorkspace
+                  module={module}
+                  setModule={setModule}
+                  csrf={session.csrf}
+                />
+                {module === "vendors" && (
+                  <MenuImportReview
+                    inspect={(record) => {
+                      window.location.hash = `#/vendors/setup/${record.id}`;
+                    }}
+                  />
+                )}
+              </>
+            )}
+            <div className="page-heading" hidden={isVendorModule(module)}>
               <div>
                 <span className="eyebrow">RUSHBOX COMMAND CENTRE</span>
                 <h1>{module === "overview" ? "Your business at a glance" : title}</h1>
@@ -1282,7 +1358,7 @@ function Portal() {
                 )}
               </div>
             )}
-            {dataQuery.isPending && module !== "analytics" && (
+            {dataQuery.isPending && module !== "analytics" && !isVendorModule(module) && (
               <div className="skeleton-grid">
                 {[1, 2, 3, 4].map((key) => (
                   <div className="skeleton" key={key} />
@@ -1290,7 +1366,6 @@ function Portal() {
               </div>
             )}
             {module === "analytics" && <ReportsPage />}
-            {module === "vendors" && <MenuImportReview inspect={setSelected} />}
             {module === "no-access" && (
               <section className="panel">
                 <h2>No responsibilities assigned</h2>
@@ -1585,6 +1660,7 @@ function Portal() {
               />
             )}
             {!module.startsWith("rbac-") &&
+              !isVendorModule(module) &&
               !["overview", "map", "termii", "finance-v2", "no-access"].includes(
                 module,
               ) &&

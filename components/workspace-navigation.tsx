@@ -8,7 +8,19 @@ export const navigationGroups = [
   { label: "Operations", ids: ["rides", "packages", "orders"] },
   {
     label: "Partners & customers",
-    ids: ["customers", "partners", "applications", "fleet", "vendors"],
+    ids: ["customers", "partners", "applications", "fleet"],
+  },
+  {
+    label: "Vendors",
+    ids: [
+      "vendors",
+      "vendors-restaurants",
+      "vendors-onboard",
+      "vendors-setup",
+      "vendors-approvals",
+      "vendors-published",
+      "vendors-suspended",
+    ],
   },
   {
     label: "Finance",
